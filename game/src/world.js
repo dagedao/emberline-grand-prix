@@ -133,9 +133,11 @@ export function createRace(track, playerCarId, seed = 20261203) {
       this.updateEffects(dt);
       // Once the player crosses the line, let the field settle for a moment,
       // then call the race: the results rank unfinished cars by progress.
+      // Twelve seconds is enough for a close field to cross the line too, so
+      // the table shows finish times instead of a lap count for the trailers.
       if (this.player.finished) {
         this.finishTimer = (this.finishTimer ?? 0) + dt;
-        if (this.finishTimer > 3) this.state = 'finished';
+        if (this.finishTimer > 12) this.state = 'finished';
       }
       if (this.state === 'racing' && this.finishedCount >= this.cars.length) {
         this.state = 'finished';
